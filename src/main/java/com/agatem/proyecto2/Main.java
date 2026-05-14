@@ -1,6 +1,5 @@
 package com.agatem.proyecto2;
 
-import java.io.IOException;
 import java.net.http.HttpClient;
 
 import com.agatem.proyecto2.entity.UserMetadata;
@@ -40,15 +39,10 @@ public class Main {
                 userService.persistUser(apiUser);
             }
 
-            userMetadataDao.forEach(u -> {
-                try {
-                    var user = userService.loadUserFromFile(u);
-                    System.out.println(user);
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    return;
-                }
-            });
+            for (var u : userMetadataDao) {
+                var user = userService.loadUserFromFile(u);
+                System.out.println(user);
+            }
         }
     }
 }

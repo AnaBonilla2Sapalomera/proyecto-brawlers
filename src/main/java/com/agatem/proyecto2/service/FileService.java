@@ -13,4 +13,8 @@ public class FileService {
     public String read(Path path) throws IOException {
         return Files.readString(path);
     }
+
+    public boolean exists(Path path)   {
+        return Files.exists(path);
+    }
 }

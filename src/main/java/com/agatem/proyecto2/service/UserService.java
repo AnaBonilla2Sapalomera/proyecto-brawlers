@@ -46,14 +46,34 @@ public class UserService {
         return objectMapper.readValue(json, ApiUserDTO.class);
     }
 
-    public void persistUser(ApiUserDTO dto) throws SQLException, IOException {
-        var user = new UserMetadata();
-        user.setId(dto.getId());
-        user.setFilePath(PASE_PATH.resolve(dto.getId() + ".json"));
+    public void createOrUpdate(ApiUserDTO dto) throws SQLException, IOException {
+        var user = buildUserMetadata(dto);
 
         var json = objectMapper.writeValueAsString(dto);
         fileService.write(user.getFilePath(), json);
 
         userMetadataDao.createOrUpdate(user);
+    }
+
+    public void createIfNotExists(ApiUserDTO dto) throws SQLException, IOException {
+        var user = buildUserMetadata(dto);
+        if (fileService.exists(user.getFilePath())) {
+            return;
+        }
+
+        var json = objectMapper.writeValueAsString(dto);
+        fileService.write(user.getFilePath(), json);
+
+        userMetadataDao.createIfNotExists(user);
+    }
+
+    private UserMetadata buildUserMetadata(ApiUserDTO dto) {
+        var user = new UserMetadata();
+        var path = PASE_PATH.resolve(dto.getId() + ".json");
+
+        user.setId(dto.getId());
+        user.setFilePath(path);
+
+        return user;
     }
 }

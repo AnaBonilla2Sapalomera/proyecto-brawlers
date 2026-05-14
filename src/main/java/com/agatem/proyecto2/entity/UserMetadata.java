@@ -11,9 +11,9 @@ import lombok.Data;
 @DatabaseTable
 @Data
 public class UserMetadata {
-    @DatabaseField(generatedId = true)
+    @DatabaseField(id = true)
     private Long id;
 
-    @DatabaseField(canBeNull = false, persisterClass = PathPersister.class, width = 255)
+    @DatabaseField(persisterClass = PathPersister.class, width = 255)
     private Path filePath;
 }

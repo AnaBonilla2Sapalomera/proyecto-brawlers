@@ -34,9 +34,21 @@ public class Main {
             // service
             var userService = new UserService(apiService, fileService, userMetadataDao, objectMapper);
 
+            System.out.println("======== Copia parcial ========");
             for (long i = 1; i <= 5; i++) {
                 var apiUser = userService.fetchUserFromApi(i);
-                userService.persistUser(apiUser);
+                userService.createIfNotExists(apiUser);
+            }
+
+            for (var u : userMetadataDao) {
+                var user = userService.loadUserFromFile(u);
+                System.out.println(user);
+            }
+
+            System.out.println("======== Copia completa ========");
+            for (long i = 1; i <= 5; i++) {
+                var apiUser = userService.fetchUserFromApi(i);
+                userService.createOrUpdate(apiUser);
             }
 
             for (var u : userMetadataDao) {

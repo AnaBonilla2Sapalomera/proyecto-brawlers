@@ -1,9 +1,8 @@
 package com.agatem.proyecto2.view;
 
 import java.io.Console;
-import java.util.List;
 
-import com.agatem.proyecto2.persistence.entity.User;
+import com.agatem.proyecto2.view.enums.MainMenu;
 
 public class MainView {
 
@@ -13,19 +12,31 @@ public class MainView {
         this.console = System.console();
     }
 
-    public int showMenu() {
-        System.out.println("1. Listar usuarios");
-        System.out.println("2. Mostrar usuarios externos");
-        System.out.println("3. Actualizar usuario");
-        System.out.println("4. Sincronizar usuarios");
-        System.out.println("0. Salir");
-        return Integer.parseInt(console.readLine());
-    }
+    public MainMenu readMainMenuOption() {
+        while (true) {
+            System.out.println("\n=== MENU ===");
+            System.out.println("1. Listar usuarios");
+            System.out.println("2. Mostrar datos externos");
+            System.out.println("3. Actualizar usuario");
+            System.out.println("4. Sincronizar datos");
+            System.out.println("5. Salir");
 
-    public void showUsers(List<User> users) {
-        for (var user : users) {
-            System.out.println(user);
+            var input = console.readLine("Elige una opción: ");
+
+            switch (input) {
+                case "1":
+                    return MainMenu.LIST_CHARACTERS;
+                case "2":
+                    return MainMenu.SHOW_EXTERNAL_DATA;
+                case "3":
+                    return MainMenu.UPDATE_CHARACTER;
+                case "4":
+                    return MainMenu.SYNCHRONIZE_DATA;
+                case "5":
+                    return MainMenu.EXIT;
+                default:
+                    System.out.println("Invalid option. Try again.");
+            }
         }
-        System.out.flush();
     }
 }

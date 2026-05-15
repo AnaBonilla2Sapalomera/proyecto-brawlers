@@ -15,27 +15,36 @@ public class MainController {
 
     public void run() throws Exception {
         while (true) {
-            var option = mainView.showMenu();
+            var option = mainView.readMainMenuOption();
             switch (option) {
-                case 1 -> {
-                    mainView.showUsers(userService.getAll());
-                }
-                case 2 -> {
-                    System.out.println("ultra menu de mostrar todos o por id");
-                    break;
-                }
-                case 3 -> {
-                    System.out.println("ultra prompt para elegir id y preguntar si actualizar");
-                    break;
-                }
-                case 4 -> {
-                    System.out.println("ultra menu de SINCRONIZAR TODO");
-                    break;
-                }
-                case 0 -> {
+                case LIST_CHARACTERS -> listCharacters();
+                case SHOW_EXTERNAL_DATA -> showExternalData();
+                case UPDATE_CHARACTER -> updateCharacter();
+                case SYNCHRONIZE_DATA -> synchronizeData();
+                case EXIT -> {
                     return;
                 }
             }
         }
+    }
+
+    private void listCharacters() {
+        System.out.println("Listing characters...");
+        // TODO: Implement character listing logic
+    }
+
+    private void showExternalData() {
+        System.out.println("Showing external data...");
+        // TODO: Implement external data display logic
+    }
+
+    private void updateCharacter() {
+        System.out.println("Updating character...");
+        // TODO: Implement character update logic
+    }
+
+    private void synchronizeData() {
+        System.out.println("Synchronizing data...");
+        // TODO: Implement data synchronization logic
     }
 }

@@ -1,79 +1,51 @@
 package com.agatem.proyecto2.service;
 
-import java.io.IOException;
-import java.net.URI;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.sql.SQLException;
+import java.util.List;
+import java.util.Optional;
 
-import com.agatem.proyecto2.dto.ApiUserDTO;
-import com.agatem.proyecto2.entity.UserMetadata;
+import com.agatem.proyecto2.external.dto.UserDto;
+import com.agatem.proyecto2.external.provider.ExternalUserProvider;
+import com.agatem.proyecto2.mapper.UserMapper;
+import com.agatem.proyecto2.persistence.entity.User;
 import com.j256.ormlite.dao.Dao;
-
-import tools.jackson.databind.ObjectMapper;
 
 public class UserService {
 
-    private final URI BASE_URL = URI.create("http://127.0.0.1:8000");
-    private final Path PASE_PATH = Path.of("data", "users");
-
-    private final ApiService apiService;
-    private final FileService fileService;
-    private final Dao<UserMetadata, ?> userMetadataDao;
-    private final ObjectMapper objectMapper;
+    private final ExternalUserProvider externalUserProvider;
+    private final Dao<User, ?> userDao;
 
     public UserService(
-            ApiService apiService,
-            FileService fileService,
-            Dao<UserMetadata, ?> userMetadataDao,
-            ObjectMapper objectMapper) throws IOException {
-        this.apiService = apiService;
-        this.fileService = fileService;
-        this.userMetadataDao = userMetadataDao;
-        this.objectMapper = objectMapper;
-
-        Files.createDirectories(PASE_PATH);
+            ExternalUserProvider externalUserProvider,
+            Dao<User, ?> userDao) {
+        this.externalUserProvider = externalUserProvider;
+        this.userDao = userDao;
     }
 
-    public ApiUserDTO fetchUserFromApi(Long id) throws IOException, InterruptedException {
-        var url = BASE_URL.resolve("/api/user/" + id);
-        var json = apiService.get(url);
-        return objectMapper.readValue(json, ApiUserDTO.class);
+    // obtener todos de la api
+    public List<UserDto> fetchExternalUsers() {
+        return externalUserProvider.findAll();
     }
 
-    public ApiUserDTO loadUserFromFile(UserMetadata user) throws IOException {
-        var json = fileService.read(user.getFilePath());
-        return objectMapper.readValue(json, ApiUserDTO.class);
+    // obtener uno de la api
+    public Optional<UserDto> fetchExternalUser(Long id) {
+        return externalUserProvider.findById(id);
     }
 
-    public void createOrUpdate(ApiUserDTO dto) throws SQLException, IOException {
-        var user = buildUserMetadata(dto);
-
-        var json = objectMapper.writeValueAsString(dto);
-        fileService.write(user.getFilePath(), json);
-
-        userMetadataDao.createOrUpdate(user);
+    // get all db users
+    public List<User> getAll() throws SQLException {
+        return userDao.queryForAll();
     }
 
-    public void createIfNotExists(ApiUserDTO dto) throws SQLException, IOException {
-        var user = buildUserMetadata(dto);
-        if (fileService.exists(user.getFilePath())) {
-            return;
-        }
-
-        var json = objectMapper.writeValueAsString(dto);
-        fileService.write(user.getFilePath(), json);
-
-        userMetadataDao.createIfNotExists(user);
+    // actualizar o crear en la db
+    public void createOrUpdate(UserDto dto) throws SQLException {
+        var user = UserMapper.toEntity(dto);
+        userDao.createOrUpdate(user);
     }
 
-    private UserMetadata buildUserMetadata(ApiUserDTO dto) {
-        var user = new UserMetadata();
-        var path = PASE_PATH.resolve(dto.getId() + ".json");
-
-        user.setId(dto.getId());
-        user.setFilePath(path);
-
-        return user;
+    // crear en la db
+    public void createIfNotExists(UserDto dto) throws SQLException {
+        var user = UserMapper.toEntity(dto);
+        userDao.createIfNotExists(user);
     }
 }

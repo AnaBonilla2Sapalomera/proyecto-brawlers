@@ -11,7 +11,12 @@ USERS = {
 }
 
 
-@app.get("/api/user/{user_id}")
+@app.get("/api/users")
+async def read_users():
+    return {"users": [user for user in USERS.values()]}
+
+
+@app.get("/api/users/{user_id}")
 async def read_user(user_id: int):
     user = USERS.get(user_id)
     if not user:

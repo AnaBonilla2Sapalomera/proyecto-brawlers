@@ -3,12 +3,14 @@ package com.agatem.proyecto2.external.provider;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import com.agatem.proyecto2.AppException;
 import com.agatem.proyecto2.external.dto.UserDto;
 
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 public class JsonUserProvider implements ExternalUserProvider {
@@ -27,17 +29,20 @@ public class JsonUserProvider implements ExternalUserProvider {
             return List.of();
         }
 
+        var result = new ArrayList<UserDto>();
+
         try (var stream = Files.list(BASE_PATH)) {
-            return stream
-                    .filter(p -> p.getFileName().toString().endsWith(".json"))
-                    .map(this::readUserSafely)
-                    .filter(Optional::isPresent)
-                    .map(Optional::get)
-                    .toList();
+
+            for (var path : stream.filter(this::isJson).toList()) {
+                var user = readUserSafely(path);
+                result.add(user);
+            }
 
         } catch (IOException e) {
-            throw new AppException("Error leyendo usuarios desde JSON", e);
+            throw new AppException("Error leyendo la carpeta de usuarios", e);
         }
+
+        return result;
     }
 
     @Override
@@ -45,13 +50,21 @@ public class JsonUserProvider implements ExternalUserProvider {
         Path file = BASE_PATH.resolve(id + ".json");
 
         if (Files.exists(file)) {
-            return readUserSafely(file);
+            return Optional.of(readUserSafely(file));
         }
 
         return Optional.empty();
     }
 
-    private Optional<UserDto> readUserSafely(Path path) {
-        return Optional.of(objectMapper.readValue(path, UserDto.class));
+    private UserDto readUserSafely(Path path) throws AppException {
+        try {
+            return objectMapper.readValue(path, UserDto.class);
+        } catch (JacksonException e) {
+            throw new AppException("Error leyendo " + path, e);
+        }
+    }
+
+    private boolean isJson(Path path) {
+        return !Files.isDirectory(path) && path.getFileName().toString().endsWith(".json");
     }
 }

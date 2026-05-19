@@ -8,6 +8,7 @@ import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.Optional;
 
+import com.agatem.proyecto2.AppException;
 import com.agatem.proyecto2.external.dto.UserDto;
 import com.agatem.proyecto2.external.dto.UsersDto;
 
@@ -26,26 +27,30 @@ public class ApiUserProvider implements ExternalUserProvider {
     }
 
     @Override
-    public List<UserDto> findAll() {
+    public List<UserDto> findAll() throws AppException {
         var url = BASE_URL.resolve("/api/users");
 
         try {
             var response = request_GET(url);
 
             if (response.statusCode() != 200) {
-                throw new RuntimeException("Failed to fetch users: " + response.statusCode());
+                throw new AppException(
+                        "Error HTTP al obtener usuarios. Status: " + response.statusCode());
             }
 
             var usersDto = objectMapper.readValue(response.body(), UsersDto.class);
             return usersDto.getUsers();
 
-        } catch (IOException | InterruptedException e) {
-            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new AppException("Error de comunicación con la API", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new AppException("Operación interrumpida", e);
         }
     }
 
     @Override
-    public Optional<UserDto> findById(Long id) {
+    public Optional<UserDto> findById(Long id) throws AppException {
         var url = BASE_URL.resolve("/api/user/" + id);
 
         try {
@@ -56,14 +61,18 @@ public class ApiUserProvider implements ExternalUserProvider {
             }
 
             if (response.statusCode() != 200) {
-                throw new RuntimeException("Failed to fetch user: " + response.statusCode());
+                throw new AppException(
+                        "Error HTTP al obtener al usuario: " + response.statusCode());
             }
 
             var user = objectMapper.readValue(response.body(), UserDto.class);
             return Optional.of(user);
 
-        } catch (IOException | InterruptedException e) {
-            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new AppException("Error de comunicación con la API", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new AppException("Operación interrumpida", e);
         }
     }
 

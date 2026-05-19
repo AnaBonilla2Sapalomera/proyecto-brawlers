@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
+import com.agatem.proyecto2.AppException;
 import com.agatem.proyecto2.external.dto.UserDto;
 import com.agatem.proyecto2.factory.ExternalUserProviderFactory;
 import com.agatem.proyecto2.mapper.UserMapper;
@@ -22,12 +23,12 @@ public class UserService {
     }
 
     // obtener todos de la api
-    public List<UserDto> fetchExternalUsers(ExternalSourceType type) {
+    public List<UserDto> fetchExternalUsers(ExternalSourceType type) throws AppException {
         return factory.getProvider(type).findAll();
     }
 
     // obtener uno de la api
-    public Optional<UserDto> fetchExternalUser(ExternalSourceType type, Long id) {
+    public Optional<UserDto> fetchExternalUser(ExternalSourceType type, Long id) throws AppException {
         return factory.getProvider(type).findById(id);
     }
 

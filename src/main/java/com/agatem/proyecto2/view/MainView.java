@@ -2,6 +2,7 @@ package com.agatem.proyecto2.view;
 
 import java.io.Console;
 
+import com.agatem.proyecto2.view.enums.ExternalSourceType;
 import com.agatem.proyecto2.view.enums.MainMenu;
 
 public class MainView {
@@ -34,6 +35,25 @@ public class MainView {
                     return MainMenu.SYNCHRONIZE_DATA;
                 case "5":
                     return MainMenu.EXIT;
+                default:
+                    System.out.println("Invalid option. Try again.");
+            }
+        }
+    }
+
+    public ExternalSourceType readExternalSourceType() {
+        while (true) {
+            System.out.println("\n=== FUENTE EXTERNA ===");
+            System.out.println("1. JSON (Local)");
+            System.out.println("2. API (Remoto)");
+
+            var input = console.readLine("Elige una fuente: ");
+
+            switch (input) {
+                case "1":
+                    return ExternalSourceType.JSON;
+                case "2":
+                    return ExternalSourceType.API;
                 default:
                     System.out.println("Invalid option. Try again.");
             }

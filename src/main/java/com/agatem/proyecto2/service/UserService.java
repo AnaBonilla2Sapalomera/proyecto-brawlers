@@ -5,31 +5,30 @@ import java.util.List;
 import java.util.Optional;
 
 import com.agatem.proyecto2.external.dto.UserDto;
-import com.agatem.proyecto2.external.provider.ExternalUserProvider;
+import com.agatem.proyecto2.factory.ExternalUserProviderFactory;
 import com.agatem.proyecto2.mapper.UserMapper;
 import com.agatem.proyecto2.persistence.entity.User;
+import com.agatem.proyecto2.view.enums.ExternalSourceType;
 import com.j256.ormlite.dao.Dao;
 
 public class UserService {
 
-    private final ExternalUserProvider externalUserProvider;
     private final Dao<User, ?> userDao;
+    private final ExternalUserProviderFactory factory;
 
-    public UserService(
-            ExternalUserProvider externalUserProvider,
-            Dao<User, ?> userDao) {
-        this.externalUserProvider = externalUserProvider;
+    public UserService(Dao<User, ?> userDao, ExternalUserProviderFactory factory) {
         this.userDao = userDao;
+        this.factory = factory;
     }
 
     // obtener todos de la api
-    public List<UserDto> fetchExternalUsers() {
-        return externalUserProvider.findAll();
+    public List<UserDto> fetchExternalUsers(ExternalSourceType type) {
+        return factory.getProvider(type).findAll();
     }
 
     // obtener uno de la api
-    public Optional<UserDto> fetchExternalUser(Long id) {
-        return externalUserProvider.findById(id);
+    public Optional<UserDto> fetchExternalUser(ExternalSourceType type, Long id) {
+        return factory.getProvider(type).findById(id);
     }
 
     // get all db users

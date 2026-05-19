@@ -14,10 +14,10 @@ import com.j256.ormlite.dao.Dao;
 
 public class UserService {
 
-    private final Dao<User, ?> userDao;
+    private final Dao<User, Long> userDao;
     private final ExternalUserProviderFactory factory;
 
-    public UserService(Dao<User, ?> userDao, ExternalUserProviderFactory factory) {
+    public UserService(Dao<User, Long> userDao, ExternalUserProviderFactory factory) {
         this.userDao = userDao;
         this.factory = factory;
     }

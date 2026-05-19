@@ -7,6 +7,7 @@ import com.agatem.proyecto2.factory.ExternalUserProviderFactory;
 import com.agatem.proyecto2.persistence.entity.User;
 import com.agatem.proyecto2.service.UserService;
 import com.agatem.proyecto2.view.MainView;
+import com.j256.ormlite.dao.Dao;
 import com.j256.ormlite.dao.DaoManager;
 import com.j256.ormlite.jdbc.JdbcPooledConnectionSource;
 import com.j256.ormlite.table.TableUtils;
@@ -20,7 +21,7 @@ public class Main {
 
         try (connectionSource) {
             // database
-            var userMetadataDao = DaoManager.createDao(connectionSource, User.class);
+            Dao<User, Long> userMetadataDao = DaoManager.createDao(connectionSource, User.class);
             TableUtils.createTableIfNotExists(connectionSource, User.class);
 
             // external api

@@ -1,9 +1,7 @@
 package com.agatem.proyecto2.persistence.entity;
 
-import java.nio.file.Path;
 import java.sql.Timestamp;
 
-import com.agatem.proyecto2.persistence.PathPersister;
 import com.j256.ormlite.field.DatabaseField;
 import com.j256.ormlite.table.DatabaseTable;
 
@@ -24,7 +22,4 @@ public class User {
 
     @DatabaseField(canBeNull = false)
     private Timestamp updatedAt = new Timestamp(System.currentTimeMillis());
-
-    @DatabaseField(persisterClass = PathPersister.class, width = 255)
-    private Path filePath;
 }

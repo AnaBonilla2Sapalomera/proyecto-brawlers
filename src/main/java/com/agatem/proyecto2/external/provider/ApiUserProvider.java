@@ -30,58 +30,51 @@ public class ApiUserProvider implements ExternalUserProvider {
     public List<UserDto> findAll() throws AppException {
         var url = BASE_URL.resolve("/api/users");
 
-        try {
-            var response = request_GET(url);
+        var response = request_GET(url);
 
-            if (response.statusCode() != 200) {
-                throw new AppException(
-                        "Error HTTP al obtener usuarios. Status: " + response.statusCode());
-            }
-
-            var usersDto = objectMapper.readValue(response.body(), UsersDto.class);
-            return usersDto.getUsers();
-
-        } catch (IOException e) {
-            throw new AppException("Error de comunicación con la API", e);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new AppException("Operación interrumpida", e);
+        if (response.statusCode() != 200) {
+            throw new AppException(
+                    "Error HTTP al obtener usuarios. Status: " + response.statusCode());
         }
+
+        var usersDto = objectMapper.readValue(response.body(), UsersDto.class);
+        return usersDto.getUsers();
     }
 
     @Override
     public Optional<UserDto> findById(Long id) throws AppException {
         var url = BASE_URL.resolve("/api/users/" + id);
 
+        var response = request_GET(url);
+
+        if (response.statusCode() == 404) {
+            return Optional.empty();
+        }
+
+        if (response.statusCode() != 200) {
+            throw new AppException(
+                    "Error HTTP al obtener al usuario: " + response.statusCode());
+        }
+
+        var user = objectMapper.readValue(response.body(), UserDto.class);
+        return Optional.of(user);
+    }
+
+    private HttpResponse<String> request_GET(URI url) throws AppException {
         try {
-            var response = request_GET(url);
+            var request = HttpRequest.newBuilder()
+                    .uri(url)
+                    .GET()
+                    .build();
 
-            if (response.statusCode() == 404) {
-                return Optional.empty();
-            }
-
-            if (response.statusCode() != 200) {
-                throw new AppException(
-                        "Error HTTP al obtener al usuario: " + response.statusCode());
-            }
-
-            var user = objectMapper.readValue(response.body(), UserDto.class);
-            return Optional.of(user);
+            return client.send(request, HttpResponse.BodyHandlers.ofString());
 
         } catch (IOException e) {
             throw new AppException("Error de comunicación con la API", e);
+
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new AppException("Operación interrumpida", e);
         }
-    }
-
-    private HttpResponse<String> request_GET(URI url) throws IOException, InterruptedException {
-        var request = HttpRequest.newBuilder()
-                .uri(url)
-                .GET()
-                .build();
-
-        return client.send(request, HttpResponse.BodyHandlers.ofString());
     }
 }

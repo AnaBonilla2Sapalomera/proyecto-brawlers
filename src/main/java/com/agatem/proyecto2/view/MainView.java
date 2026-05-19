@@ -4,6 +4,7 @@ import java.io.Console;
 
 import com.agatem.proyecto2.view.enums.ExternalSourceType;
 import com.agatem.proyecto2.view.enums.MainMenu;
+import com.agatem.proyecto2.view.enums.SyncType;
 
 public class MainView {
 
@@ -54,6 +55,25 @@ public class MainView {
                     return ExternalSourceType.JSON;
                 case "2":
                     return ExternalSourceType.API;
+                default:
+                    System.out.println("Invalid option. Try again.");
+            }
+        }
+    }
+
+    public SyncType readSynchronizationType() {
+        while (true) {
+            System.out.println("\n=== TIPO DE SINCRONIZACIÓN ===");
+            System.out.println("1. Parcial");
+            System.out.println("2. Completa");
+
+            var input = console.readLine("Elige un tipo: ");
+
+            switch (input) {
+                case "1":
+                    return SyncType.PARTIAL_COPY;
+                case "2":
+                    return SyncType.FULL_COPY;
                 default:
                     System.out.println("Invalid option. Try again.");
             }

@@ -1,5 +1,7 @@
 package com.agatem.proyecto2.controller;
 
+import java.sql.SQLException;
+
 import com.agatem.proyecto2.service.UserService;
 import com.agatem.proyecto2.view.MainView;
 
@@ -13,7 +15,7 @@ public class MainController {
         this.userService = userService;
     }
 
-    public void run() throws Exception {
+    public void run() throws SQLException {
         while (true) {
             var option = mainView.readMainMenuOption();
             switch (option) {
@@ -28,14 +30,21 @@ public class MainController {
         }
     }
 
-    private void listCharacters() {
-        System.out.println("Listing characters...");
-        // TODO: Implement character listing logic
+    private void listCharacters() throws SQLException {
+        var users = userService.getAll();
+        // TODO: Move to a view class and handle errors
+        for (var user : users) {
+            System.out.println(user);
+        }
     }
 
     private void showExternalData() {
-        System.out.println("Showing external data...");
-        // TODO: Implement external data display logic
+        var sourceType = mainView.readExternalSourceType();
+        var users = userService.fetchExternalUsers(sourceType);
+        // TODO: Move to a view class and handle errors
+        for (var user : users) {
+            System.out.println(user);
+        }
     }
 
     private void updateCharacter() {
@@ -43,8 +52,26 @@ public class MainController {
         // TODO: Implement character update logic
     }
 
-    private void synchronizeData() {
-        System.out.println("Synchronizing data...");
-        // TODO: Implement data synchronization logic
+    private void synchronizeData() throws SQLException {
+        // TODO: Move the things to its classes and handle errors
+
+        var sourceType = mainView.readExternalSourceType();
+        var users = userService.fetchExternalUsers(sourceType);
+        var syncType = mainView.readSynchronizationType();
+
+        switch (syncType) {
+            case PARTIAL_COPY -> {
+                for (var user : users) {
+                    userService.createIfNotExists(user);
+                }
+            }
+            case FULL_COPY -> {
+                for (var user : users) {
+                    userService.createOrUpdate(user);
+                }
+            }
+        }
+
+        System.out.println("Data synchronization completed.");
     }
 }

@@ -51,7 +51,7 @@ public class ApiUserProvider implements ExternalUserProvider {
 
     @Override
     public Optional<UserDto> findById(Long id) throws AppException {
-        var url = BASE_URL.resolve("/api/user/" + id);
+        var url = BASE_URL.resolve("/api/users/" + id);
 
         try {
             var response = request_GET(url);

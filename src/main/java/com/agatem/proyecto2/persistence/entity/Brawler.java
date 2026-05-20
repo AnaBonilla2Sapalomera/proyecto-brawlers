@@ -7,18 +7,18 @@ import com.j256.ormlite.table.DatabaseTable;
 
 import lombok.Data;
 
-@DatabaseTable(tableName = "users")
+@DatabaseTable(tableName = "brawlers")
 @Data
-public class User {
+public class Brawler {
 
     @DatabaseField(id = true)
     private Long id;
 
     @DatabaseField(canBeNull = false)
-    private String username;
+    private String name;
 
     @DatabaseField(canBeNull = false)
-    private String email;
+    private String description;
 
     @DatabaseField(canBeNull = false)
     private Timestamp updatedAt = new Timestamp(System.currentTimeMillis());

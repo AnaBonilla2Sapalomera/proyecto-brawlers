@@ -17,9 +17,9 @@ public class MainView {
     public MainMenu readMainMenuOption() {
         while (true) {
             System.out.println("\n=== MENU ===");
-            System.out.println("1. Listar usuarios");
+            System.out.println("1. Listar brawlers");
             System.out.println("2. Mostrar datos externos");
-            System.out.println("3. Actualizar usuario");
+            System.out.println("3. Actualizar brawler");
             System.out.println("4. Sincronizar datos");
             System.out.println("5. Salir");
 

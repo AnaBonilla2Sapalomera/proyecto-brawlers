@@ -3,17 +3,17 @@ package com.agatem.proyecto2.controller;
 import java.sql.SQLException;
 
 import com.agatem.proyecto2.AppException;
-import com.agatem.proyecto2.service.UserService;
+import com.agatem.proyecto2.service.BrawlerService;
 import com.agatem.proyecto2.view.MainView;
 
 public class MainController {
 
     private final MainView mainView;
-    private final UserService userService;
+    private final BrawlerService brawlerService;
 
-    public MainController(MainView mainView, UserService userService) {
+    public MainController(MainView mainView, BrawlerService brawlerService) {
         this.mainView = mainView;
-        this.userService = userService;
+        this.brawlerService = brawlerService;
     }
 
     public void run() {
@@ -33,11 +33,11 @@ public class MainController {
 
     private void listCharacters() {
         try {
-            var users = userService.getAll();
+            var brawlers = brawlerService.getAll();
 
             // TODO: Move to a view class
-            for (var user : users) {
-                System.out.println(user);
+            for (var brawler : brawlers) {
+                System.out.println(brawler);
             }
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -47,10 +47,10 @@ public class MainController {
     private void showExternalData() {
         var sourceType = mainView.readExternalSourceType();
         try {
-            var users = userService.fetchExternalUsers(sourceType);
+            var brawlers = brawlerService.fetchExternalBrawlers(sourceType);
             // TODO: Move to a view class
-            for (var user : users) {
-                System.out.println(user);
+            for (var brawler : brawlers) {
+                System.out.println(brawler);
             }
         } catch (AppException e) {
             System.out.println(e.getMessage());
@@ -67,18 +67,18 @@ public class MainController {
             // TODO: Move the things to its classes
 
             var sourceType = mainView.readExternalSourceType();
-            var users = userService.fetchExternalUsers(sourceType);
+            var brawlers = brawlerService.fetchExternalBrawlers(sourceType);
             var syncType = mainView.readSynchronizationType();
 
             switch (syncType) {
                 case PARTIAL_COPY -> {
-                    for (var user : users) {
-                        userService.createIfNotExists(user);
+                    for (var brawler : brawlers) {
+                        brawlerService.createIfNotExists(brawler);
                     }
                 }
                 case FULL_COPY -> {
-                    for (var user : users) {
-                        userService.createOrUpdate(user);
+                    for (var brawler : brawlers) {
+                        brawlerService.createOrUpdate(brawler);
                     }
                 }
             }

@@ -9,41 +9,41 @@ import java.util.List;
 import java.util.Optional;
 
 import com.agatem.proyecto2.AppException;
-import com.agatem.proyecto2.external.dto.UserDto;
-import com.agatem.proyecto2.external.dto.UsersDto;
+import com.agatem.proyecto2.external.dto.BrawlerDto;
+import com.agatem.proyecto2.external.dto.BrawlersDto;
 
 import tools.jackson.databind.ObjectMapper;
 
-public class ApiUserProvider implements ExternalUserProvider {
+public class ApiBrawerProvider implements ExternalBrawlerProvider {
 
-    private final URI BASE_URL = URI.create("http://127.0.0.1:8000");
+    private final URI BASE_URL = URI.create("https://api.brawlify.com");
 
     private final HttpClient client;
     private final ObjectMapper objectMapper;
 
-    public ApiUserProvider(HttpClient client, ObjectMapper objectMapper) {
+    public ApiBrawerProvider(HttpClient client, ObjectMapper objectMapper) {
         this.client = client;
         this.objectMapper = objectMapper;
     }
 
     @Override
-    public List<UserDto> findAll() throws AppException {
-        var url = BASE_URL.resolve("/api/users");
+    public List<BrawlerDto> findAll() throws AppException {
+        var url = BASE_URL.resolve("/v1/brawlers");
 
         var response = request_GET(url);
 
         if (response.statusCode() != 200) {
             throw new AppException(
-                    "Error HTTP al obtener usuarios. Status: " + response.statusCode());
+                    "Error HTTP al obtener brawlers. Status: " + response.statusCode());
         }
 
-        var usersDto = objectMapper.readValue(response.body(), UsersDto.class);
-        return usersDto.getUsers();
+        var brawlers = objectMapper.readValue(response.body(), BrawlersDto.class);
+        return brawlers.getList();
     }
 
     @Override
-    public Optional<UserDto> findById(Long id) throws AppException {
-        var url = BASE_URL.resolve("/api/users/" + id);
+    public Optional<BrawlerDto> findById(Long id) throws AppException {
+        var url = BASE_URL.resolve("/v1/brawlers/" + id);
 
         var response = request_GET(url);
 
@@ -53,11 +53,11 @@ public class ApiUserProvider implements ExternalUserProvider {
 
         if (response.statusCode() != 200) {
             throw new AppException(
-                    "Error HTTP al obtener al usuario: " + response.statusCode());
+                    "Error HTTP al obtener al brawler: " + response.statusCode());
         }
 
-        var user = objectMapper.readValue(response.body(), UserDto.class);
-        return Optional.of(user);
+        var brawler = objectMapper.readValue(response.body(), BrawlerDto.class);
+        return Optional.of(brawler);
     }
 
     private HttpResponse<String> request_GET(URI url) throws AppException {

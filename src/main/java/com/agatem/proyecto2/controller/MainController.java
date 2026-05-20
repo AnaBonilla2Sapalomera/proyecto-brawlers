@@ -2,7 +2,7 @@ package com.agatem.proyecto2.controller;
 
 import java.sql.SQLException;
 
-import com.agatem.proyecto2.AppException;
+import com.agatem.proyecto2.exception.AppException;
 import com.agatem.proyecto2.service.BrawlerService;
 import com.agatem.proyecto2.view.MainView;
 

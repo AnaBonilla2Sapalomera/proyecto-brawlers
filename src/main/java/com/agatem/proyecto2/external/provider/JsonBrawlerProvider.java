@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import com.agatem.proyecto2.AppException;
+import com.agatem.proyecto2.exception.AppException;
 import com.agatem.proyecto2.external.dto.BrawlerDto;
 
 import tools.jackson.core.JacksonException;

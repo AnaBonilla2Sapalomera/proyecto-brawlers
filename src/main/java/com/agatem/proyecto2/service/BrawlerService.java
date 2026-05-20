@@ -39,13 +39,13 @@ public class BrawlerService {
 
     // actualizar o crear en la db
     public void createOrUpdate(BrawlerDto dto) throws SQLException {
-        var brawler = BrawlerMapper.toEntity(dto);
+        var brawler = BrawlerMapper.INSTANCE.toEntity(dto);
         brawlerDao.createOrUpdate(brawler);
     }
 
     // crear en la db
     public void createIfNotExists(BrawlerDto dto) throws SQLException {
-        var brawler = BrawlerMapper.toEntity(dto);
+        var brawler = BrawlerMapper.INSTANCE.toEntity(dto);
         brawlerDao.createIfNotExists(brawler);
     }
 }

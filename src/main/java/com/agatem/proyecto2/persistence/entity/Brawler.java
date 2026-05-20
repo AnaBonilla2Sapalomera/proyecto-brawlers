@@ -17,7 +17,7 @@ public class Brawler {
     @DatabaseField(canBeNull = false)
     private String name;
 
-    @DatabaseField(canBeNull = false)
+    @DatabaseField(canBeNull = false, width = 512)
     private String description;
 
     @DatabaseField(canBeNull = false)

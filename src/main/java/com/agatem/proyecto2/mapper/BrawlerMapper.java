@@ -12,6 +12,8 @@ public interface BrawlerMapper {
 
     BrawlerMapper INSTANCE = Mappers.getMapper(BrawlerMapper.class);
 
-    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "starPowers", ignore = true) // no es lista regular
+    @Mapping(target = "gadgets", ignore = true) // no es lista regular
+    @Mapping(target = "updatedAt", ignore = true) // autogenerado
     Brawler toEntity(BrawlerDto dto);
 }

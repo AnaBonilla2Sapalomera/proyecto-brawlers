@@ -3,11 +3,11 @@ package com.agatem.proyecto2.view;
 import java.io.Console;
 import java.util.List;
 
+import com.agatem.proyecto2.enums.ExternalSourceType;
+import com.agatem.proyecto2.enums.MainMenu;
+import com.agatem.proyecto2.enums.SyncType;
 import com.agatem.proyecto2.external.dto.BrawlerDto;
 import com.agatem.proyecto2.persistence.entity.Brawler;
-import com.agatem.proyecto2.view.enums.ExternalSourceType;
-import com.agatem.proyecto2.view.enums.MainMenu;
-import com.agatem.proyecto2.view.enums.SyncType;
 
 public class MainView {
 

@@ -1,4 +1,4 @@
-package com.agatem.proyecto2.view.enums;
+package com.agatem.proyecto2.enums;
 
 public enum MainMenu {
     LIST_CHARACTERS,

@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
+import com.agatem.proyecto2.enums.ExternalSourceType;
 import com.agatem.proyecto2.exception.AppException;
 import com.agatem.proyecto2.external.dto.BrawlerDto;
 import com.agatem.proyecto2.factory.ExternalBrawlerProviderFactory;
@@ -15,7 +16,6 @@ import com.agatem.proyecto2.persistence.entity.BrawlerClass;
 import com.agatem.proyecto2.persistence.entity.BrawlerGadget;
 import com.agatem.proyecto2.persistence.entity.BrawlerRarity;
 import com.agatem.proyecto2.persistence.entity.BrawlerStarPower;
-import com.agatem.proyecto2.view.enums.ExternalSourceType;
 import com.j256.ormlite.dao.Dao;
 
 public class BrawlerService {

@@ -3,10 +3,10 @@ package com.agatem.proyecto2.factory;
 import java.net.http.HttpClient;
 import java.util.Map;
 
+import com.agatem.proyecto2.enums.ExternalSourceType;
 import com.agatem.proyecto2.external.provider.ApiBrawerProvider;
 import com.agatem.proyecto2.external.provider.ExternalBrawlerProvider;
 import com.agatem.proyecto2.external.provider.JsonBrawlerProvider;
-import com.agatem.proyecto2.view.enums.ExternalSourceType;
 
 import tools.jackson.databind.ObjectMapper;
 

@@ -1,7 +1,10 @@
 package com.agatem.proyecto2.view;
 
 import java.io.Console;
+import java.util.List;
 
+import com.agatem.proyecto2.external.dto.BrawlerDto;
+import com.agatem.proyecto2.persistence.entity.Brawler;
 import com.agatem.proyecto2.view.enums.ExternalSourceType;
 import com.agatem.proyecto2.view.enums.MainMenu;
 import com.agatem.proyecto2.view.enums.SyncType;
@@ -37,7 +40,7 @@ public class MainView {
                 case "5":
                     return MainMenu.EXIT;
                 default:
-                    System.out.println("Invalid option. Try again.");
+                    System.out.println("Opción inválida. Prueba de nuevo.");
             }
         }
     }
@@ -56,7 +59,7 @@ public class MainView {
                 case "2":
                     return ExternalSourceType.API;
                 default:
-                    System.out.println("Invalid option. Try again.");
+                    System.out.println("Opción inválida. Prueba de nuevo.");
             }
         }
     }
@@ -75,8 +78,30 @@ public class MainView {
                 case "2":
                     return SyncType.FULL_COPY;
                 default:
-                    System.out.println("Invalid option. Try again.");
+                    System.out.println("Opción inválida. Prueba de nuevo.");
             }
         }
+    }
+
+    public void displayBrawlers(List<Brawler> brawlers) {
+        System.out.println("\n=== LISTA DE BRAWLERS ===");
+        for (var brawler : brawlers) {
+            System.out.println(brawler);
+        }
+    }
+
+    public void displayExternalBrawlers(List<BrawlerDto> brawlers) {
+        System.out.println("\n=== DATOS EXTERNOS ===");
+        for (var brawler : brawlers) {
+            System.out.println(brawler);
+        }
+    }
+
+    public void displayMessage(String message) {
+        System.out.println(message);
+    }
+
+    public void displayError(String error) {
+        System.err.println("ERROR: " + error);
     }
 }

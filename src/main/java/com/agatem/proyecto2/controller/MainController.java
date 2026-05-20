@@ -34,13 +34,9 @@ public class MainController {
     private void listCharacters() {
         try {
             var brawlers = brawlerService.getAll();
-
-            // TODO: Move to a view class
-            for (var brawler : brawlers) {
-                System.out.println(brawler);
-            }
+            mainView.displayBrawlers(brawlers);
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            mainView.displayError(e.getMessage());
         }
     }
 
@@ -48,24 +44,19 @@ public class MainController {
         var sourceType = mainView.readExternalSourceType();
         try {
             var brawlers = brawlerService.fetchExternalBrawlers(sourceType);
-            // TODO: Move to a view class
-            for (var brawler : brawlers) {
-                System.out.println(brawler);
-            }
+            mainView.displayExternalBrawlers(brawlers);
         } catch (AppException e) {
-            System.out.println(e.getMessage());
+            mainView.displayError(e.getMessage());
         }
     }
 
     private void updateCharacter() {
-        System.out.println("Updating character...");
+        mainView.displayMessage("Actualizando personaje...");
         // TODO: Implement character update logic
     }
 
     private void synchronizeData() {
         try {
-            // TODO: Move the things to its classes
-
             var sourceType = mainView.readExternalSourceType();
             var brawlers = brawlerService.fetchExternalBrawlers(sourceType);
             var syncType = mainView.readSynchronizationType();
@@ -83,9 +74,9 @@ public class MainController {
                 }
             }
 
-            System.out.println("Data synchronization completed.");
+            mainView.displayMessage("Sincronización completa.");
         } catch (SQLException | AppException e) {
-            System.out.println(e.getMessage());
+            mainView.displayError(e.getMessage());
         }
     }
 }

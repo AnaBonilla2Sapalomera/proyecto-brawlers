@@ -25,7 +25,7 @@ import com.agatem.proyecto2.persistence.entity.BrawlerStarPower;
  */
 public class MainView {
 
-    private Scanner scanner;
+    private final Scanner scanner;
 
     /**
      * Inicializa la vista obteniendo la instancia de la consola del sistema.

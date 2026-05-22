@@ -3,6 +3,8 @@ package com.agatem.proyecto2.view;
 import java.io.Console;
 import java.util.List;
 
+import org.jline.jansi.Ansi;
+
 import com.agatem.proyecto2.enums.ExternalSourceType;
 import com.agatem.proyecto2.enums.MainMenu;
 import com.agatem.proyecto2.enums.SyncType;
@@ -110,14 +112,30 @@ public class MainView {
     public void displayBrawlers(List<Brawler> brawlers) {
         System.out.println("\n=== LISTA DE BRAWLERS ===");
         for (var brawler : brawlers) {
-            System.out.println(brawler);
+            System.out.format("ID: %-8d | Nombre: %-15s | Clase: %-15s | Rareza: %s%n",
+                    brawler.getId(),
+                    brawler.getName(),
+                    brawler.getBrawlerClass().getName(),
+                    Ansi.ansi()
+                            // TODO: fix color
+                            .fgRgb(brawler.getRarity().getColor().substring(0, 7))
+                            .a(brawler.getRarity().getName())
+                            .reset());
         }
     }
 
     public void displayExternalBrawlers(List<BrawlerDto> brawlers) {
-        System.out.println("\n=== DATOS EXTERNOS ===");
+        System.out.println("\n=== LISTA DE BRAWLERS EXTERNOS ===");
         for (var brawler : brawlers) {
-            System.out.println(brawler);
+            System.out.format("ID: %-8d | Nombre: %-15s | Clase: %-15s | Rareza: %s%n",
+                    brawler.getId(),
+                    brawler.getName(),
+                    brawler.getBrawlerClass().getName(),
+                    Ansi.ansi()
+                            // TODO: fix color
+                            .fgRgb(brawler.getRarity().getColor().substring(0, 7))
+                            .a(brawler.getRarity().getName())
+                            .reset());
         }
     }
 

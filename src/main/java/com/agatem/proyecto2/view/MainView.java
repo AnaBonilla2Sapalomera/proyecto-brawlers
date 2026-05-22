@@ -111,6 +111,10 @@ public class MainView {
 
     public void displayBrawlers(List<Brawler> brawlers) {
         System.out.println("\n=== LISTA DE BRAWLERS ===");
+        if (brawlers.isEmpty()) {
+            System.out.println("No hay brawlers disponibles.");
+            return;
+        }
         printBrawlerHeader();
         for (var brawler : brawlers) {
             printBrawlerLine(
@@ -123,6 +127,10 @@ public class MainView {
 
     public void displayExternalBrawlers(List<BrawlerDto> brawlers) {
         System.out.println("\n=== LISTA DE BRAWLERS EXTERNOS ===");
+        if (brawlers.isEmpty()) {
+            System.out.println("No hay brawlers disponibles.");
+            return;
+        }
         printBrawlerHeader();
         for (var brawler : brawlers) {
             printBrawlerLine(brawler.getId(),

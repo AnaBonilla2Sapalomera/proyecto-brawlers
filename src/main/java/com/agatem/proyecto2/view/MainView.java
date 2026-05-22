@@ -83,6 +83,30 @@ public class MainView {
         }
     }
 
+    public Long readBrawlerId() {
+        while (true) {
+            var input = console.readLine("Introduce el ID del brawler: ");
+            try {
+                return Long.parseLong(input);
+            } catch (NumberFormatException e) {
+                System.out.println("ID inválido. Debe ser un número.");
+            }
+        }
+    }
+
+    public boolean confirmAction(String message) {
+        while (true) {
+            var input = console.readLine(message + " (s/n): ");
+            if (input.equalsIgnoreCase("s")) {
+                return true;
+            }
+            if (input.equalsIgnoreCase("n")) {
+                return false;
+            }
+            System.out.println("Opción inválida. Prueba de nuevo.");
+        }
+    }
+
     public void displayBrawlers(List<Brawler> brawlers) {
         System.out.println("\n=== LISTA DE BRAWLERS ===");
         for (var brawler : brawlers) {
@@ -95,6 +119,16 @@ public class MainView {
         for (var brawler : brawlers) {
             System.out.println(brawler);
         }
+    }
+
+    public void displayBrawler(Brawler brawler) {
+        System.out.println("\n=== DETALLES DEL BRAWLER ===");
+        System.out.println(brawler);
+    }
+
+    public void displayExternalBrawler(BrawlerDto brawler) {
+        System.out.println("\n=== DETALLES DEL BRAWLER EXTERNO ===");
+        System.out.println(brawler);
     }
 
     public void displayMessage(String message) {

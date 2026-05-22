@@ -51,8 +51,38 @@ public class MainController {
     }
 
     private void updateCharacter() {
-        mainView.displayMessage("Actualizando personaje...");
-        // TODO: Implement character update logic
+        try {
+            var id = mainView.readBrawlerId();
+            var brawlerOpt = brawlerService.getById(id);
+
+            if (brawlerOpt.isEmpty()) {
+                mainView.displayError("No existe ningún brawler con ID " + id + " en la base de datos.");
+                return;
+            }
+
+            mainView.displayBrawler(brawlerOpt.orElseThrow());
+
+            var sourceType = mainView.readExternalSourceType();
+            var externalBrawlerOpt = brawlerService.fetchExternalBrawler(sourceType, id);
+
+            if (externalBrawlerOpt.isEmpty()) {
+                mainView.displayError("No se ha encontrado el brawler con ID " + id + " en la fuente externa.");
+                return;
+            }
+
+            var externalBrawler = externalBrawlerOpt.orElseThrow();
+            mainView.displayExternalBrawler(externalBrawler);
+
+            if (mainView.confirmAction("Actualizar el brawler en la base de datos?")) {
+                brawlerService.createOrUpdate(externalBrawler);
+                mainView.displayMessage("Brawler actualizado correctamente.");
+            } else {
+                mainView.displayMessage("Actualización cancelada.");
+            }
+
+        } catch (SQLException | AppException e) {
+            mainView.displayError(e.getMessage());
+        }
     }
 
     private void synchronizeData() {

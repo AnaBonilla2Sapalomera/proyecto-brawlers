@@ -57,6 +57,11 @@ public class BrawlerService {
         return brawlerDao.queryForAll();
     }
 
+    // get db brawler by id
+    public Optional<Brawler> getById(Long id) throws SQLException {
+        return Optional.ofNullable(brawlerDao.queryForId(id));
+    }
+
     // crear en la db si no existe
     public void createIfNotExists(BrawlerDto dto) throws SQLException {
         if (!brawlerDao.idExists(dto.getId())) {

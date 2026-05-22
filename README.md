@@ -58,13 +58,13 @@ Esto creará o actualizará el directorio `data/brawlers` con archivos JSON indi
 
 ## Compilar y ejecutar
 
-1. Compilar el proyecto:
+1\. Compilar el proyecto:
 
 ```sh
 mvn clean package
 ```
 
-2. Ejecutar la aplicación desde el JAR generado:
+2\. Ejecutar la aplicación desde el JAR generado:
 
 ```sh
 java -jar target/proyecto2-1.0-SNAPSHOT.jar

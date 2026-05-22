@@ -1,8 +1,8 @@
 package com.agatem.proyecto2.view;
 
-import java.io.Console;
 import java.util.Collection;
 import java.util.List;
+import java.util.Scanner;
 import java.util.stream.Collectors;
 
 import org.jline.jansi.Ansi;
@@ -25,13 +25,13 @@ import com.agatem.proyecto2.persistence.entity.BrawlerStarPower;
  */
 public class MainView {
 
-    private Console console;
+    private Scanner scanner;
 
     /**
      * Inicializa la vista obteniendo la instancia de la consola del sistema.
      */
     public MainView() {
-        this.console = System.console();
+        this.scanner = new Scanner(System.in);
     }
 
     /**
@@ -48,7 +48,7 @@ public class MainView {
             System.out.println("4. Sincronizar datos");
             System.out.println("5. Salir");
 
-            var input = console.readLine("Elige una opción: ");
+            var input = readLine("Elige una opción: ");
 
             switch (input) {
                 case "1":
@@ -78,7 +78,7 @@ public class MainView {
             System.out.println("1. JSON (Local)");
             System.out.println("2. API (Remoto)");
 
-            var input = console.readLine("Elige una fuente: ");
+            var input = readLine("Elige una fuente: ");
 
             switch (input) {
                 case "1":
@@ -102,7 +102,7 @@ public class MainView {
             System.out.println("1. Parcial");
             System.out.println("2. Completa");
 
-            var input = console.readLine("Elige un tipo: ");
+            var input = readLine("Elige un tipo: ");
 
             switch (input) {
                 case "1":
@@ -122,7 +122,7 @@ public class MainView {
      */
     public Long readBrawlerId() {
         while (true) {
-            var input = console.readLine("Introduce el ID del brawler: ");
+            var input = readLine("Introduce el ID del brawler: ");
             try {
                 return Long.parseLong(input);
             } catch (NumberFormatException e) {
@@ -139,7 +139,7 @@ public class MainView {
      */
     public boolean confirmAction(String message) {
         while (true) {
-            var input = console.readLine(message + " (s/n): ");
+            var input = readLine(message + " (s/n): ");
             if (input.equalsIgnoreCase("s")) {
                 return true;
             }
@@ -301,5 +301,10 @@ public class MainView {
      */
     private Ansi withForeground(String color, String text) {
         return Ansi.ansi().fgRgb(color).a(text).reset();
+    }
+
+    private String readLine(String prompt) {
+        System.out.print(prompt);
+        return scanner.nextLine();
     }
 }

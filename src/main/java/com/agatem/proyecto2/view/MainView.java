@@ -228,11 +228,7 @@ public class MainView {
         System.err.println("ERROR: " + error);
     }
 
-    private Ansi withForeground(String color, String name) {
-        // TODO: fix color
-        return Ansi.ansi()
-                .fgRgb(color.substring(0, 7))
-                .a(name)
-                .reset();
+    private Ansi withForeground(String color, String text) {
+        return Ansi.ansi().fgRgb(color).a(text).reset();
     }
 }

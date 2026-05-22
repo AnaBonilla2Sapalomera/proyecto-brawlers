@@ -38,6 +38,7 @@ public class ApiBrawerProvider implements ExternalBrawlerProvider {
         }
 
         var brawlers = objectMapper.readValue(response.body(), BrawlersDto.class);
+        brawlers.getList().forEach(this::fixRarityColor);
         return brawlers.getList();
     }
 
@@ -57,7 +58,12 @@ public class ApiBrawerProvider implements ExternalBrawlerProvider {
         }
 
         var brawler = objectMapper.readValue(response.body(), BrawlerDto.class);
+        fixRarityColor(brawler);
         return Optional.of(brawler);
+    }
+
+    private void fixRarityColor(BrawlerDto brawler) {
+        brawler.getRarity().setColor(brawler.getRarity().getColor().replace("v", ""));
     }
 
     private HttpResponse<String> request_GET(URI url) throws AppException {

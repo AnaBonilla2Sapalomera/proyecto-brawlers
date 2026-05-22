@@ -6,16 +6,30 @@ import com.agatem.proyecto2.exception.AppException;
 import com.agatem.proyecto2.service.BrawlerService;
 import com.agatem.proyecto2.view.MainView;
 
+/**
+ * Controlador principal de la aplicación.
+ */
 public class MainController {
 
     private final MainView mainView;
     private final BrawlerService brawlerService;
 
+    /**
+     * Constructor del controlador principal.
+     *
+     * @param mainView       La vista principal para la interacción con el usuario.
+     * @param brawlerService El servicio que gestiona la lógica de los brawlers.
+     */
     public MainController(MainView mainView, BrawlerService brawlerService) {
         this.mainView = mainView;
         this.brawlerService = brawlerService;
     }
 
+    /**
+     * Inicia el bucle principal de la aplicación.
+     * Muestra el menú y ejecuta las acciones correspondientes a la opción
+     * seleccionada.
+     */
     public void run() {
         while (true) {
             var option = mainView.readMainMenuOption();
@@ -31,6 +45,9 @@ public class MainController {
         }
     }
 
+    /**
+     * Obtiene y muestra la lista de todos los brawlers almacenados localmente.
+     */
     private void listCharacters() {
         try {
             var brawlers = brawlerService.getAll();
@@ -40,6 +57,9 @@ public class MainController {
         }
     }
 
+    /**
+     * Solicita una fuente externa y muestra los brawlers obtenidos de dicha fuente.
+     */
     private void showExternalData() {
         var sourceType = mainView.readExternalSourceType();
         try {
@@ -50,6 +70,11 @@ public class MainController {
         }
     }
 
+    /**
+     * Gestiona el proceso de actualización de un brawler específico.
+     * Permite buscar un brawler por ID, mostrar sus datos locales y externos,
+     * y confirmar la actualización en la base de datos.
+     */
     private void updateCharacter() {
         try {
             var id = mainView.readBrawlerId();
@@ -85,6 +110,12 @@ public class MainController {
         }
     }
 
+    /**
+     * Sincroniza masivamente los datos desde una fuente externa hacia la base de
+     * datos local.
+     * Soporta sincronización parcial (solo nuevos) o completa (actualiza
+     * existentes).
+     */
     private void synchronizeData() {
         try {
             var sourceType = mainView.readExternalSourceType();

@@ -19,14 +19,26 @@ import com.agatem.proyecto2.persistence.entity.BrawlerGadget;
 import com.agatem.proyecto2.persistence.entity.BrawlerRarity;
 import com.agatem.proyecto2.persistence.entity.BrawlerStarPower;
 
+/**
+ * Vista principal de la aplicación que gestiona la interacción con el usuario a
+ * través de la consola.
+ */
 public class MainView {
 
     private Console console;
 
+    /**
+     * Inicializa la vista obteniendo la instancia de la consola del sistema.
+     */
     public MainView() {
         this.console = System.console();
     }
 
+    /**
+     * Muestra el menú principal y lee la opción seleccionada por el usuario.
+     *
+     * @return El tipo de menú {@link MainMenu} seleccionado.
+     */
     public MainMenu readMainMenuOption() {
         while (true) {
             System.out.println("\n=== MENU ===");
@@ -55,6 +67,11 @@ public class MainView {
         }
     }
 
+    /**
+     * Solicita al usuario que elija una fuente de datos externa.
+     *
+     * @return El tipo de fuente externa {@link ExternalSourceType}.
+     */
     public ExternalSourceType readExternalSourceType() {
         while (true) {
             System.out.println("\n=== FUENTE EXTERNA ===");
@@ -74,6 +91,11 @@ public class MainView {
         }
     }
 
+    /**
+     * Solicita al usuario que elija el tipo de sincronización de datos.
+     *
+     * @return El tipo de sincronización {@link SyncType}.
+     */
     public SyncType readSynchronizationType() {
         while (true) {
             System.out.println("\n=== TIPO DE SINCRONIZACIÓN ===");
@@ -93,6 +115,11 @@ public class MainView {
         }
     }
 
+    /**
+     * Lee un identificador de brawler desde la consola.
+     *
+     * @return El ID del brawler introducido.
+     */
     public Long readBrawlerId() {
         while (true) {
             var input = console.readLine("Introduce el ID del brawler: ");
@@ -104,6 +131,12 @@ public class MainView {
         }
     }
 
+    /**
+     * Solicita una confirmación de tipo sí/no al usuario.
+     *
+     * @param message El mensaje de confirmación a mostrar.
+     * @return true si el usuario responde 's', false si responde 'n'.
+     */
     public boolean confirmAction(String message) {
         while (true) {
             var input = console.readLine(message + " (s/n): ");
@@ -117,6 +150,11 @@ public class MainView {
         }
     }
 
+    /**
+     * Muestra en formato tabla la lista de brawlers persistidos.
+     *
+     * @param brawlers Lista de brawlers a mostrar.
+     */
     public void displayBrawlers(List<Brawler> brawlers) {
         System.out.println("\n=== LISTA DE BRAWLERS ===");
         if (brawlers.isEmpty()) {
@@ -133,6 +171,12 @@ public class MainView {
         }
     }
 
+    /**
+     * Muestra en formato tabla la lista de brawlers obtenidos de una fuente
+     * externa.
+     *
+     * @param brawlers Lista de brawlers externos a mostrar.
+     */
     public void displayExternalBrawlers(List<BrawlerDto> brawlers) {
         System.out.println("\n=== LISTA DE BRAWLERS EXTERNOS ===");
         if (brawlers.isEmpty()) {
@@ -158,6 +202,11 @@ public class MainView {
                 id, name, brawlerClass, rarity);
     }
 
+    /**
+     * Muestra los detalles completos de un brawler persistido.
+     *
+     * @param brawler El brawler a mostrar.
+     */
     public void displayBrawler(Brawler brawler) {
         System.out.println("\n=== DETALLES DEL BRAWLER ===");
         printBrawlerDetails(
@@ -170,6 +219,11 @@ public class MainView {
                 brawler.getGadgets());
     }
 
+    /**
+     * Muestra los detalles completos de un brawler externo.
+     *
+     * @param brawler El DTO del brawler externo a mostrar.
+     */
     public void displayExternalBrawler(BrawlerDto brawler) {
         System.out.println("\n=== DETALLES DEL BRAWLER EXTERNO ===");
         printBrawlerDetails(
@@ -220,14 +274,31 @@ public class MainView {
                 gadgets.stream().map(BrawlerGadgetDto::getName).collect(Collectors.joining((", "))));
     }
 
+    /**
+     * Muestra un mensaje informativo al usuario.
+     *
+     * @param message El mensaje a mostrar.
+     */
     public void displayMessage(String message) {
         System.out.println(message);
     }
 
+    /**
+     * Muestra un mensaje de error por la salida de errores.
+     *
+     * @param error El mensaje de error.
+     */
     public void displayError(String error) {
         System.err.println("ERROR: " + error);
     }
 
+    /**
+     * Aplica un color de primer plano al texto utilizando códigos ANSI.
+     *
+     * @param color El color en formato hexadecimal.
+     * @param text  El texto al que aplicar el color.
+     * @return Un objeto {@link Ansi} con el texto coloreado.
+     */
     private Ansi withForeground(String color, String text) {
         return Ansi.ansi().fgRgb(color).a(text).reset();
     }

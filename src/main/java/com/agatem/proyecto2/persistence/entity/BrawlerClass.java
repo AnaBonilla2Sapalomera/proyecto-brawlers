@@ -5,6 +5,9 @@ import com.j256.ormlite.table.DatabaseTable;
 
 import lombok.Data;
 
+/**
+ * Entidad que representa la clase de un Brawler (ej. Destructor, Tanque).
+ */
 @DatabaseTable(tableName = "brawler_classes")
 @Data
 public class BrawlerClass {

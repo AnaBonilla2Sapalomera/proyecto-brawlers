@@ -5,6 +5,9 @@ import com.j256.ormlite.table.DatabaseTable;
 
 import lombok.Data;
 
+/**
+ * Entidad que representa un Gadget, una habilidad desbloqueable de un Brawler.
+ */
 @DatabaseTable(tableName = "brawler_gadgets")
 @Data
 public class BrawlerGadget {

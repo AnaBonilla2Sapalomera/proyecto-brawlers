@@ -5,6 +5,9 @@ import com.j256.ormlite.table.DatabaseTable;
 
 import lombok.Data;
 
+/**
+ * Entidad que representa una habilidad estelar de un Brawler.
+ */
 @DatabaseTable(tableName = "brawler_star_powers")
 @Data
 public class BrawlerStarPower {

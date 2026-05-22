@@ -9,6 +9,10 @@ import com.j256.ormlite.table.DatabaseTable;
 
 import lombok.Data;
 
+/**
+ * Entidad que representa a un Brawler en la base de datos.
+ * Contiene información básica, su clase, rareza y colecciones de habilidades.
+ */
 @DatabaseTable(tableName = "brawlers")
 @Data
 public class Brawler {

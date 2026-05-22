@@ -1,7 +1,9 @@
 package com.agatem.proyecto2.view;
 
 import java.io.Console;
+import java.util.Collection;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.jline.jansi.Ansi;
 
@@ -9,7 +11,13 @@ import com.agatem.proyecto2.enums.ExternalSourceType;
 import com.agatem.proyecto2.enums.MainMenu;
 import com.agatem.proyecto2.enums.SyncType;
 import com.agatem.proyecto2.external.dto.BrawlerDto;
+import com.agatem.proyecto2.external.dto.BrawlerGadgetDto;
+import com.agatem.proyecto2.external.dto.BrawlerRarityDto;
+import com.agatem.proyecto2.external.dto.BrawlerStarPowerDto;
 import com.agatem.proyecto2.persistence.entity.Brawler;
+import com.agatem.proyecto2.persistence.entity.BrawlerGadget;
+import com.agatem.proyecto2.persistence.entity.BrawlerRarity;
+import com.agatem.proyecto2.persistence.entity.BrawlerStarPower;
 
 public class MainView {
 
@@ -152,12 +160,64 @@ public class MainView {
 
     public void displayBrawler(Brawler brawler) {
         System.out.println("\n=== DETALLES DEL BRAWLER ===");
-        System.out.println(brawler);
+        printBrawlerDetails(
+                brawler.getId(),
+                brawler.getName(),
+                brawler.getDescription(),
+                brawler.getBrawlerClass().getName(),
+                brawler.getRarity(),
+                brawler.getStarPowers(),
+                brawler.getGadgets());
     }
 
     public void displayExternalBrawler(BrawlerDto brawler) {
         System.out.println("\n=== DETALLES DEL BRAWLER EXTERNO ===");
-        System.out.println(brawler);
+        printBrawlerDetails(
+                brawler.getId(),
+                brawler.getName(),
+                brawler.getDescription(),
+                brawler.getBrawlerClass().getName(),
+                brawler.getRarity(),
+                brawler.getStarPowers(),
+                brawler.getGadgets());
+    }
+
+    private void printBrawlerDetails(
+            Long id,
+            String name,
+            String description,
+            String brawlerClass,
+            BrawlerRarity rarity,
+            Collection<BrawlerStarPower> starPowers,
+            Collection<BrawlerGadget> gadgets) {
+        System.out.format("ID: %d%n", id);
+        System.out.format("Nombre: %s%n", name);
+        System.out.format("Clase: %s%n", brawlerClass);
+        System.out.format("Rareza: %s%n", withForeground(rarity.getColor(), rarity.getName()));
+        System.out.format("Descripción: %s%n", description);
+        System.out.format("Poderes estelares: %s%n",
+                starPowers.stream().map(BrawlerStarPower::getName).collect(Collectors.joining((", "))));
+        System.out.format("Gadgets: %s%n",
+                gadgets.stream().map(BrawlerGadget::getName).collect(Collectors.joining((", "))));
+    }
+
+    private void printBrawlerDetails(
+            Long id,
+            String name,
+            String description,
+            String brawlerClass,
+            BrawlerRarityDto rarity,
+            List<BrawlerStarPowerDto> starPowers,
+            List<BrawlerGadgetDto> gadgets) {
+        System.out.format("ID: %d%n", id);
+        System.out.format("Nombre: %s%n", name);
+        System.out.format("Clase: %s%n", brawlerClass);
+        System.out.format("Rareza: %s%n", withForeground(rarity.getColor(), rarity.getName()));
+        System.out.format("Descripción: %s%n", description);
+        System.out.format("Poderes estelares: %s%n",
+                starPowers.stream().map(BrawlerStarPowerDto::getName).collect(Collectors.joining((", "))));
+        System.out.format("Gadgets: %s%n",
+                gadgets.stream().map(BrawlerGadgetDto::getName).collect(Collectors.joining((", "))));
     }
 
     public void displayMessage(String message) {

@@ -4,7 +4,7 @@ Aplicación de consola para gestionar Brawlers y sincronizar datos externos usan
 
 ## Descripción
 
-Esto es un herramienta que proporciona una interfaz de línea de comandos para:
+Esta aplicación es una herramienta que proporciona una interfaz de línea de comandos para:
 
 - listar brawlers persistidos en la base de datos local
 - consultar datos de brawlers desde fuentes externas

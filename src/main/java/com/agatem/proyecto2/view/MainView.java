@@ -111,32 +111,35 @@ public class MainView {
 
     public void displayBrawlers(List<Brawler> brawlers) {
         System.out.println("\n=== LISTA DE BRAWLERS ===");
+        printBrawlerHeader();
         for (var brawler : brawlers) {
-            System.out.format("ID: %-8d | Nombre: %-15s | Clase: %-15s | Rareza: %s%n",
+            printBrawlerLine(
                     brawler.getId(),
                     brawler.getName(),
                     brawler.getBrawlerClass().getName(),
-                    Ansi.ansi()
-                            // TODO: fix color
-                            .fgRgb(brawler.getRarity().getColor().substring(0, 7))
-                            .a(brawler.getRarity().getName())
-                            .reset());
+                    withForeground(brawler.getRarity().getColor(), brawler.getRarity().getName()));
         }
     }
 
     public void displayExternalBrawlers(List<BrawlerDto> brawlers) {
         System.out.println("\n=== LISTA DE BRAWLERS EXTERNOS ===");
+        printBrawlerHeader();
         for (var brawler : brawlers) {
-            System.out.format("ID: %-8d | Nombre: %-15s | Clase: %-15s | Rareza: %s%n",
-                    brawler.getId(),
+            printBrawlerLine(brawler.getId(),
                     brawler.getName(),
                     brawler.getBrawlerClass().getName(),
-                    Ansi.ansi()
-                            // TODO: fix color
-                            .fgRgb(brawler.getRarity().getColor().substring(0, 7))
-                            .a(brawler.getRarity().getName())
-                            .reset());
+                    withForeground(brawler.getRarity().getColor(), brawler.getRarity().getName()));
         }
+    }
+
+    private void printBrawlerHeader() {
+        System.out.format("%-8s | %-15s | %-15s | %s%n",
+                "ID", "Nombre", "Clase", "Rareza");
+    }
+
+    private void printBrawlerLine(Long id, String name, String brawlerClass, Ansi rarity) {
+        System.out.format("%-8d | %-15s | %-15s | %s%n",
+                id, name, brawlerClass, rarity);
     }
 
     public void displayBrawler(Brawler brawler) {
@@ -155,5 +158,13 @@ public class MainView {
 
     public void displayError(String error) {
         System.err.println("ERROR: " + error);
+    }
+
+    private Ansi withForeground(String color, String name) {
+        // TODO: fix color
+        return Ansi.ansi()
+                .fgRgb(color.substring(0, 7))
+                .a(name)
+                .reset();
     }
 }

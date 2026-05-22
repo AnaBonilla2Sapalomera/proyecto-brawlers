@@ -14,14 +14,14 @@ import com.agatem.proyecto2.external.dto.BrawlersDto;
 
 import tools.jackson.databind.ObjectMapper;
 
-public class ApiBrawerProvider implements ExternalBrawlerProvider {
+public class ApiBrawlerProvider implements ExternalBrawlerProvider {
 
     private final URI BASE_URL = URI.create("https://api.brawlify.com");
 
     private final HttpClient client;
     private final ObjectMapper objectMapper;
 
-    public ApiBrawerProvider(HttpClient client, ObjectMapper objectMapper) {
+    public ApiBrawlerProvider(HttpClient client, ObjectMapper objectMapper) {
         this.client = client;
         this.objectMapper = objectMapper;
     }
